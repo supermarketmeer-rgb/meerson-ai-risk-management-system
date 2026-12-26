@@ -1,0 +1,1860 @@
+# PROJECT NAME
+# MEERSON AI RISK MANAGEMENT SYSTEM
+### Specialized Enterprise Risk Management Platform for Microfinance Institutions
+
+Technology: PHP + MySQL  
+Architecture: Modular, Dynamic, API-Ready  
+AI: Integrated AI Risk Intelligence  
+Languages: Arabic + English  
+Deployment: Cloud-Based Web Application
+
+---
+
+# 1. PROJECT VISION AND OBJECTIVE
+
+Develop a complete, professional, enterprise-grade AI-powered Risk Management System specifically designed for Microfinance Institutions (MFIs).
+
+Application Name:
+
+**MeerSon AI Risk Management System**
+
+The system must provide comprehensive management, assessment, monitoring, analysis, reporting, and mitigation of all major risks associated with microfinance operations.
+
+The system must initially be designed around the operational requirements of a Microfinance Institution with:
+
+- Head Office.
+- Multiple Branches.
+- Multiple Departments.
+- Credit Operations.
+- Loan Officers.
+- Loan Officer Supervisors.
+- Branch Managers.
+- Finance and Accounting.
+- Human Resources.
+- Internal Audit.
+- Compliance.
+- Risk Management.
+- Senior Management.
+
+The system must support both centralized management at Head Office and branch-level risk monitoring.
+
+IMPORTANT:
+
+This is not a generic CRM or a simple risk registration application.
+
+Build a complete Microfinance Enterprise Risk Management System with real business functionality, database operations, approval workflows, risk calculations, AI analysis, integrations, and reporting.
+
+The application must be operational, not a visual prototype.
+
+---
+
+# 2. TECHNOLOGY STACK AND ARCHITECTURE
+
+Use:
+
+Backend:
+- PHP 8.2 or newer.
+- Laravel Framework.
+- MySQL 8.
+- RESTful API.
+- Laravel Eloquent ORM.
+- Laravel Queue and Scheduler.
+
+Frontend:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Recharts.
+- Lucide Icons.
+
+Additional technologies:
+- Excel import/export.
+- PDF report generation.
+- SMTP email integration.
+- AI API integration.
+- Background processing.
+- Secure authentication.
+
+Architecture must separate:
+
+1. Frontend.
+2. Backend.
+3. Database.
+4. Risk Calculation Engine.
+5. AI Intelligence Engine.
+6. Reporting Engine.
+7. Integration Services.
+8. Notification Services.
+
+Use a modular architecture that allows adding new modules without affecting existing functionality.
+
+The database must be independent from MeerSon HRIS and MeerSon Accounting.
+
+Do not use direct database dependencies between applications.
+
+All future communication must be through secure, documented APIs.
+
+---
+
+# 3. MICROFINANCE RISK MANAGEMENT FRAMEWORK
+
+Build the system around the following risk categories.
+
+## A. CREDIT RISK
+
+This is a primary risk category for Microfinance Institutions.
+
+The system must monitor:
+
+- Loan Portfolio Risk.
+- Borrower Default Risk.
+- Delinquency Risk.
+- Late Payment Risk.
+- Portfolio at Risk (PAR).
+- Loan Concentration Risk.
+- Geographic Concentration Risk.
+- Sector Concentration Risk.
+- Borrower Concentration Risk.
+- Loan Officer Portfolio Risk.
+- Collection Performance Risk.
+- Loan Restructuring Risk.
+- Repeat Borrowing Risk.
+- Loan Documentation Risk.
+- Credit Approval Risk.
+- Loan Policy Violations.
+
+Provide configurable credit risk indicators.
+
+Examples:
+
+- PAR 1.
+- PAR 7.
+- PAR 30.
+- PAR 60.
+- PAR 90.
+- Default Rate.
+- Collection Rate.
+- Repayment Rate.
+- Write-Off Rate.
+- Restructured Loan Ratio.
+- Portfolio Concentration.
+
+All formulas, definitions, thresholds, and reporting periods must be configurable.
+
+Do not assume that all MFIs use identical definitions.
+
+Allow the institution to configure whether PAR is calculated using outstanding principal, another approved exposure basis, or a defined methodology.
+
+## B. OPERATIONAL RISK
+
+Monitor risks associated with daily institutional operations.
+
+Include:
+
+- Cash Handling Risk.
+- Branch Operations Risk.
+- Employee Error Risk.
+- Process Failure Risk.
+- Unauthorized Transactions.
+- Fraud Risk Indicators.
+- Document Management Risk.
+- Data Entry Errors.
+- Approval Process Failures.
+- Internal Procedure Violations.
+- System Downtime.
+- Communication Failures.
+- Business Process Delays.
+- Physical Security Risk.
+- Operational Dependency Risk.
+
+Allow registering incidents and linking them to operational risks.
+
+## C. FINANCIAL RISK
+
+Monitor:
+
+- Liquidity Risk.
+- Cash Flow Risk.
+- Funding Risk.
+- Revenue Risk.
+- Expense Risk.
+- Budget Variance Risk.
+- Financial Reporting Risk.
+- Cash Shortage Risk.
+- Financial Concentration Risk.
+- Currency Exposure Risk, where applicable.
+
+Provide financial risk indicators and trend analysis.
+
+## D. COMPLIANCE AND REGULATORY RISK
+
+Monitor:
+
+- Regulatory Violations.
+- Internal Policy Violations.
+- Lending Policy Violations.
+- KYC Compliance.
+- AML Compliance.
+- Customer Documentation Deficiencies.
+- Regulatory Reporting Deadlines.
+- Data Protection Compliance.
+- Approval Authority Violations.
+- Record Retention Requirements.
+
+Allow adding and modifying regulatory requirements through the interface.
+
+Do not hardcode regulations that may change.
+
+## E. HUMAN RESOURCES RISK
+
+Monitor:
+
+- Employee Turnover.
+- Staff Shortage.
+- Key Employee Dependency.
+- Unauthorized Access.
+- Segregation of Duties.
+- Training Deficiencies.
+- Attendance Irregularities.
+- Payroll Process Risks.
+- Employee Performance Risks.
+- Recruitment Risks.
+- Succession Planning Risks.
+
+Prepare this module for future integration with MeerSon HRIS.
+
+## F. INFORMATION TECHNOLOGY RISK
+
+Monitor:
+
+- Unauthorized System Access.
+- Cybersecurity Incidents.
+- Data Loss.
+- Database Failure.
+- Backup Failure.
+- Network Downtime.
+- Application Downtime.
+- API Integration Failure.
+- System Access Control Weaknesses.
+- Third-Party Technology Risks.
+
+## G. STRATEGIC AND REPUTATIONAL RISK
+
+Monitor:
+
+- Business Strategy Risks.
+- Market Changes.
+- Funding Dependency.
+- Competition.
+- Customer Complaints.
+- Customer Trust.
+- Negative Publicity.
+- Institutional Reputation.
+- Business Expansion Risks.
+
+## H. BUSINESS CONTINUITY RISK
+
+Monitor risks that may interrupt institutional operations.
+
+Include:
+- Branch Closure.
+- Network Failure.
+- System Failure.
+- Natural Disasters.
+- Critical Employee Unavailability.
+- Loss of Important Documents.
+- Service Interruption.
+
+---
+
+# 4. MAIN APPLICATION MODULES
+
+Develop the following modules with complete functionality.
+
+## MODULE 1: EXECUTIVE DASHBOARD
+
+Create an executive dashboard for senior management.
+
+Display:
+
+- Total Registered Risks.
+- Critical Risks.
+- High Risks.
+- Medium Risks.
+- Low Risks.
+- Open Risks.
+- Risks Under Treatment.
+- Closed Risks.
+- Overdue Mitigation Actions.
+- New Incidents.
+- Open Audit Findings.
+- Failed Internal Controls.
+- Active KRI Alerts.
+
+Provide separate dashboard sections for:
+
+Credit Risk:
+- Portfolio at Risk.
+- Delinquency Trends.
+- Default Trends.
+- Collection Performance.
+- Branch Credit Risk Comparison.
+
+Operational Risk:
+- Operational Incidents.
+- Operational Losses.
+- Branch Operational Risk.
+- Control Failures.
+
+Financial Risk:
+- Liquidity Indicators.
+- Budget Variances.
+- Financial Exposure.
+
+Compliance:
+- Open Violations.
+- Pending Actions.
+- Expiring Requirements.
+
+Include:
+
+- Risk Heat Map.
+- Risk Trend Charts.
+- Risk Distribution.
+- Branch Comparison.
+- Department Comparison.
+- Monthly and Annual Performance.
+
+All dashboard figures must come from actual database records or verified integrated data.
+
+Allow filtering by:
+- Organization.
+- Branch.
+- Department.
+- Risk Category.
+- Date Range.
+- Risk Level.
+- Risk Owner.
+- Status.
+
+---
+
+## MODULE 2: CENTRAL RISK REGISTER
+
+Create a comprehensive Risk Register.
+
+Each record must include:
+
+- Unique Risk ID.
+- Risk Title.
+- Risk Description.
+- Risk Category.
+- Risk Subcategory.
+- Branch.
+- Department.
+- Business Process.
+- Risk Owner.
+- Risk Source.
+- Identification Date.
+- Root Cause.
+- Potential Consequences.
+- Existing Controls.
+- Likelihood.
+- Impact.
+- Inherent Risk Score.
+- Control Effectiveness.
+- Residual Risk Score.
+- Risk Level.
+- Risk Appetite Status.
+- Treatment Strategy.
+- Responsible Manager.
+- Current Status.
+- Next Review Date.
+- Attachments.
+- Comments.
+- Created By.
+- Last Updated By.
+
+Functions:
+
+- Create.
+- Edit.
+- View.
+- Search.
+- Filter.
+- Assign.
+- Approve.
+- Reject.
+- Archive.
+- Export.
+- Import.
+- View History.
+
+Each risk must have a unique identifier.
+
+Allow linking one risk to multiple:
+- Incidents.
+- Controls.
+- Mitigation Actions.
+- Audit Findings.
+- KRI Indicators.
+
+Prevent unauthorized deletion of historical records.
+
+---
+
+## MODULE 3: RISK ASSESSMENT ENGINE
+
+Build a configurable risk assessment engine.
+
+Default assessment methodology:
+
+Likelihood:
+1. Rare.
+2. Unlikely.
+3. Possible.
+4. Likely.
+5. Almost Certain.
+
+Impact:
+1. Insignificant.
+2. Minor.
+3. Moderate.
+4. Major.
+5. Severe.
+
+Default calculation:
+
+Inherent Risk = Likelihood × Impact.
+
+Default levels:
+
+1–4: Low.
+5–9: Moderate.
+10–16: High.
+17–25: Critical.
+
+The institution must be able to customize:
+
+- Assessment Scales.
+- Risk Weights.
+- Risk Thresholds.
+- Impact Criteria.
+- Likelihood Criteria.
+- Risk Appetite.
+- Risk Tolerance.
+- Assessment Frequency.
+
+Include separate assessment dimensions where appropriate:
+
+- Financial Impact.
+- Operational Impact.
+- Regulatory Impact.
+- Customer Impact.
+- Reputational Impact.
+
+Calculate residual risk using configurable control effectiveness methodology.
+
+Preserve all historical assessments when methodology changes.
+
+Include:
+- Initial Assessment.
+- Periodic Assessment.
+- Reassessment.
+- Assessment Review.
+- Assessment Approval.
+
+---
+
+## MODULE 4: RISK HEAT MAP
+
+Create an interactive 5×5 Risk Matrix.
+
+Display:
+- Likelihood.
+- Impact.
+- Risk Score.
+- Risk Level.
+- Number of Risks.
+
+Allow users to click any matrix cell to view the associated risks.
+
+Provide:
+
+- Inherent Risk Heat Map.
+- Residual Risk Heat Map.
+- Risk Movement Comparison.
+- Branch Risk Heat Map.
+- Department Risk Heat Map.
+
+Allow exporting to PDF and Excel.
+
+---
+
+## MODULE 5: CREDIT RISK INTELLIGENCE
+
+Build a specialized Credit Risk Management module.
+
+This module must monitor the quality and risk exposure of the loan portfolio.
+
+Include:
+
+1. Portfolio Monitoring.
+2. Delinquency Monitoring.
+3. PAR Analysis.
+4. Loan Concentration Analysis.
+5. Branch Credit Risk.
+6. Loan Officer Risk Indicators.
+7. Collection Performance.
+8. Loan Restructuring Monitoring.
+9. Default Trends.
+10. Credit Policy Compliance.
+
+Provide dashboards showing:
+
+- Total Outstanding Portfolio.
+- Total Overdue Amount.
+- PAR Ratios.
+- Number of Delinquent Loans.
+- Branch-Level Delinquency.
+- Portfolio Concentration.
+- Collection Trends.
+- Historical Credit Risk Changes.
+
+Allow importing loan portfolio data through:
+
+- Excel.
+- CSV.
+- REST API.
+
+Prepare the module for future integration with MeerSon Accounting and other lending systems.
+
+IMPORTANT:
+
+The Risk Management System must not independently approve or reject loans.
+
+It provides risk information, monitoring, and recommendations to authorized decision-makers.
+
+All credit risk calculations must be transparent and configurable.
+
+---
+
+## MODULE 6: OPERATIONAL RISK AND INCIDENT MANAGEMENT
+
+Build an Operational Risk module.
+
+Allow employees and authorized managers to report incidents.
+
+Incident fields:
+
+- Incident ID.
+- Incident Title.
+- Description.
+- Category.
+- Branch.
+- Department.
+- Date.
+- Severity.
+- Financial Impact.
+- Operational Impact.
+- Root Cause.
+- Immediate Action.
+- Corrective Action.
+- Responsible Person.
+- Related Risk.
+- Supporting Documents.
+- Investigation Status.
+- Resolution Date.
+
+Workflow:
+
+Incident Registration → Review → Investigation → Root Cause Analysis → Corrective Action → Verification → Closure.
+
+Provide:
+
+- Incident Register.
+- Incident Dashboard.
+- Incident Trends.
+- Branch Comparison.
+- Repeated Incident Detection.
+- Incident Loss Analysis.
+
+Allow linking incidents to risks and internal controls.
+
+---
+
+## MODULE 7: KEY RISK INDICATORS (KRI)
+
+Create a configurable KRI Management System.
+
+Each KRI must include:
+
+- KRI Code.
+- Name.
+- Description.
+- Risk Category.
+- Calculation Formula.
+- Data Source.
+- Measurement Frequency.
+- Green Threshold.
+- Amber Threshold.
+- Red Threshold.
+- Responsible Department.
+- Responsible Employee.
+- Historical Measurements.
+- Current Status.
+- Trend.
+
+Examples:
+
+Credit:
+- PAR 30.
+- Default Rate.
+- Collection Rate.
+- Loan Concentration.
+
+Operational:
+- Number of Operational Incidents.
+- Cash Differences.
+- Processing Errors.
+- System Downtime.
+
+Human Resources:
+- Employee Turnover.
+- Absence Rate.
+- Vacancy Rate.
+
+Financial:
+- Liquidity Indicators.
+- Budget Variance.
+- Expense Growth.
+
+Allow automatic alerts when thresholds are exceeded.
+
+Support manual entry, Excel imports, and API-based measurements.
+
+---
+
+## MODULE 8: RISK TREATMENT AND ACTION PLANS
+
+Create a complete Risk Mitigation module.
+
+Treatment strategies:
+
+- Avoid.
+- Reduce.
+- Transfer.
+- Accept.
+
+Each action plan must include:
+
+- Risk ID.
+- Action Description.
+- Preventive Measures.
+- Corrective Measures.
+- Responsible Department.
+- Responsible Employee.
+- Assigned Manager.
+- Priority.
+- Start Date.
+- Due Date.
+- Completion Percentage.
+- Expected Results.
+- Evidence.
+- Status.
+- Verification.
+- Approval.
+
+Support multiple actions per risk.
+
+Implement automated reminders and overdue escalations.
+
+---
+
+## MODULE 9: INTERNAL CONTROL MANAGEMENT
+
+Create an Internal Controls Register.
+
+Each control must contain:
+
+- Control ID.
+- Control Name.
+- Description.
+- Control Objective.
+- Related Risk.
+- Control Type.
+- Control Frequency.
+- Responsible Department.
+- Control Owner.
+- Testing Method.
+- Evidence.
+- Last Test Date.
+- Test Result.
+- Effectiveness Rating.
+- Deficiencies.
+- Remediation Plan.
+
+Control types:
+
+- Preventive.
+- Detective.
+- Corrective.
+- Manual.
+- Automated.
+
+Include periodic control testing and effectiveness reports.
+
+---
+
+## MODULE 10: COMPLIANCE MANAGEMENT
+
+Create a complete Compliance Management module.
+
+Include:
+
+- Regulatory Requirements.
+- Internal Policies.
+- Procedures.
+- Compliance Obligations.
+- Compliance Assessments.
+- Compliance Violations.
+- Corrective Actions.
+- Regulatory Deadlines.
+- Evidence and Documentation.
+
+Allow authorized users to add, edit, and deactivate requirements.
+
+Provide compliance dashboards and reports.
+
+Support future updates to regulatory frameworks without changing application source code.
+
+---
+
+## MODULE 11: INTERNAL AUDIT MANAGEMENT
+
+Create an Internal Audit Management module.
+
+Include:
+
+- Annual Audit Plan.
+- Risk-Based Audit Planning.
+- Audit Assignments.
+- Audit Findings.
+- Audit Recommendations.
+- Audit Follow-Up.
+- Corrective Actions.
+- Finding Closure.
+
+Each audit finding must be linked to:
+
+- Branch.
+- Department.
+- Related Risk.
+- Related Control.
+- Responsible Employee.
+- Completion Deadline.
+
+Include reports showing:
+
+- Open Findings.
+- Critical Findings.
+- Overdue Findings.
+- Closed Findings.
+- Findings by Branch.
+- Findings by Department.
+
+Maintain a complete audit history.
+
+---
+
+## MODULE 12: BUSINESS CONTINUITY MANAGEMENT
+
+Include:
+
+- Business Impact Analysis.
+- Critical Business Processes.
+- Recovery Time Objective (RTO).
+- Recovery Point Objective (RPO).
+- Business Continuity Plans.
+- Disaster Recovery Plans.
+- Emergency Contacts.
+- Continuity Tests.
+- Test Results.
+- Corrective Actions.
+
+Allow different plans for each branch and department.
+
+---
+
+## MODULE 13: AI RISK INTELLIGENCE ASSISTANT
+
+This module is a central feature of the application.
+
+Integrate an AI-powered Risk Intelligence Assistant.
+
+Support configurable AI providers:
+
+- OpenAI API.
+- Compatible AI APIs.
+- Future Local AI Models.
+
+The AI must work with actual authorized system data.
+
+### AI CAPABILITIES
+
+1. Risk Identification.
+
+Analyze incidents, assessments, audit findings, KRI indicators, and imported operational information to suggest potential risks.
+
+2. Risk Prediction.
+
+Identify patterns that may indicate increasing credit, operational, financial, or compliance risks.
+
+3. Root Cause Analysis.
+
+Analyze repeated incidents and risk events.
+
+4. Risk Recommendations.
+
+Suggest preventive and corrective measures.
+
+5. Branch Risk Comparison.
+
+Identify branches with unusual increases in risk indicators.
+
+6. Credit Portfolio Analysis.
+
+Analyze delinquency, PAR trends, concentration, and collection performance.
+
+7. Risk Trend Analysis.
+
+Compare historical risk assessments.
+
+8. Anomaly Detection.
+
+Identify unusual changes in financial and operational indicators.
+
+9. AI Executive Reporting.
+
+Generate management summaries based on verified data.
+
+10. Natural Language Queries.
+
+Allow users to ask questions in Arabic or English.
+
+Examples:
+
+- ما أخطر المخاطر التي تواجه المؤسسة حالياً؟
+- ما الفروع التي شهدت ارتفاعاً في مخاطر الائتمان؟
+- حلل مؤشرات التعثر خلال الأشهر الستة الماضية.
+- ما الإجراءات المتأخرة في معالجة المخاطر؟
+- ما أسباب تكرار الحوادث التشغيلية؟
+- ما المخاطر التي تتطلب تدخل الإدارة العليا؟
+- قارن مستوى المخاطر بين الفروع.
+
+### AI SAFETY AND ACCURACY
+
+Mandatory requirements:
+
+- AI must use authorized data only.
+- AI must not invent figures.
+- AI must distinguish facts from predictions.
+- AI must explain its conclusions.
+- AI must identify data sources and reporting periods.
+- AI recommendations require human review.
+- AI cannot independently approve critical risk decisions.
+- AI must respect user permissions.
+- Sensitive data must be protected.
+- AI API keys must remain on the backend.
+- Store analysis history and model information.
+- Allow administrators to disable AI functionality.
+
+Where historical data is insufficient, AI must clearly state that reliable prediction is not possible.
+
+Do not present statistical correlation as proof of causation.
+
+---
+
+# 5. FUTURE INTEGRATION WITH MEERSON HRIS
+
+## INTEGRATION OBJECTIVE
+
+Prepare the Risk Management System for future dynamic integration with:
+
+**MeerSon HRIS – Human Resources Information System**
+
+The HRIS application is a separate PHP + MySQL application.
+
+Do not assume that both systems share the same database.
+
+Do not make the Risk Management application dependent on HRIS availability.
+
+Build an independent integration layer using REST APIs.
+
+### HRIS DATA TO BE CONSUMED
+
+Employee Information:
+- Employee ID.
+- Employee Name.
+- Job Title.
+- Department.
+- Branch.
+- Direct Supervisor.
+- Employment Status.
+
+Organizational Information:
+- Branches.
+- Departments.
+- Organizational Structure.
+- Reporting Relationships.
+
+Potential HR Risk Analysis:
+
+- Employee Turnover.
+- Employee Shortage.
+- Critical Position Dependency.
+- Segregation of Duties.
+- Unauthorized Access.
+- Training Deficiencies.
+- Attendance Irregularities.
+- Payroll Process Risks.
+
+### INTEGRATION SETTINGS
+
+Create a dedicated page:
+
+**Integrations → MeerSon HRIS**
+
+Settings:
+
+- Enable/Disable Integration.
+- API Base URL.
+- API Authentication Token.
+- API Version.
+- Connection Test.
+- Manual Synchronization.
+- Automatic Synchronization.
+- Synchronization Frequency.
+- Last Synchronization.
+- Synchronization Status.
+- Error Logs.
+- Field Mapping.
+- Data Validation.
+
+### IMPORTANT REQUIREMENTS
+
+1. HRIS remains the source of truth for employee information.
+2. Risk Management must not modify employee records.
+3. Allow assigning risks and actions to HRIS employees.
+4. Support employee activation and deactivation updates.
+5. Prevent duplicate employees.
+6. Preserve historical employee references.
+7. Handle synchronization failures safely.
+8. Allow retrying failed synchronization.
+9. Log every synchronization operation.
+
+If the HRIS API is not available during development, create a mock integration service for testing.
+
+Do not fabricate a working connection to a system that has not yet exposed its API.
+
+---
+
+# 6. FUTURE INTEGRATION WITH MEERSON ACCOUNTING
+
+## INTEGRATION OBJECTIVE
+
+Prepare a separate integration service for:
+
+**MeerSon Accounting – Financial and Accounting Management System**
+
+The Accounting application is an independent PHP + MySQL application.
+
+The Risk Management System must not access or modify its database directly.
+
+Use a secure REST API architecture.
+
+### FINANCIAL DATA TO BE CONSUMED
+
+Support future importing of:
+
+- Chart of Accounts.
+- General Ledger.
+- Trial Balance.
+- Balance Sheet.
+- Income Statement.
+- Cash Flow.
+- Accounts Receivable.
+- Accounts Payable.
+- Revenue.
+- Expenses.
+- Cash Transactions.
+- Branch Financial Data.
+- Budget Data.
+
+### FINANCIAL RISK ANALYSIS
+
+Use imported financial information to identify:
+
+- Liquidity Risks.
+- Cash Flow Problems.
+- Revenue Decline.
+- Expense Increases.
+- Budget Variances.
+- Unusual Financial Transactions.
+- Branch Financial Risk.
+- Funding Concentration.
+- Financial Reporting Inconsistencies.
+
+### INTEGRATION SETTINGS
+
+Create:
+
+**Integrations → MeerSon Accounting**
+
+Settings:
+
+- Enable/Disable Integration.
+- API Base URL.
+- Authentication Token.
+- API Version.
+- Connection Test.
+- Manual Synchronization.
+- Automatic Synchronization.
+- Synchronization Frequency.
+- Last Synchronization.
+- Synchronization Status.
+- Field Mapping.
+- Error Logs.
+- Data Validation.
+
+### IMPORTANT REQUIREMENTS
+
+1. MeerSon Accounting remains the authoritative source of accounting transactions.
+2. Risk Management must use read-only access by default.
+3. Never modify financial transactions.
+4. Allow importing data by branch and reporting period.
+5. Prevent duplicate financial records.
+6. Maintain synchronization history.
+7. Support reconciliation of imported totals.
+8. Allow failed synchronization retries.
+9. Support future API changes through versioned adapters.
+
+If MeerSon Accounting APIs are not yet available, implement a mock integration and sample data for testing.
+
+The integration architecture must be ready for activation when the actual API becomes available.
+
+---
+
+# 7. DYNAMIC INTEGRATION ARCHITECTURE
+
+Create a centralized Integration Management Engine.
+
+Do not hardcode integrations directly into business modules.
+
+Use independent integration adapters.
+
+Suggested architecture:
+
+- HRIS Integration Adapter.
+- Accounting Integration Adapter.
+- External Loan Management Adapter.
+- Future Third-Party Integration Adapters.
+
+Each adapter must have:
+
+- Configuration.
+- Authentication.
+- Data Mapping.
+- Validation.
+- Synchronization.
+- Error Handling.
+- Logging.
+- Version Management.
+
+Support:
+
+- REST API.
+- JSON.
+- Scheduled Synchronization.
+- Manual Synchronization.
+- Webhooks where supported.
+- API Versioning.
+
+Allow adding a new integration without modifying the Risk Register or Risk Assessment Engine.
+
+Create an Integration Health Dashboard.
+
+Display:
+
+- Connected Systems.
+- Connection Status.
+- Last Successful Sync.
+- Failed Sync Operations.
+- Pending Operations.
+- Data Import Statistics.
+
+---
+
+# 8. ORGANIZATION AND BRANCH MANAGEMENT
+
+Support:
+
+- Head Office.
+- Multiple Branches.
+- Departments.
+- Sections.
+- Business Units.
+- Managers.
+- Employees.
+
+Allow administrators to configure the organizational structure.
+
+All risks, incidents, controls, audit findings, and mitigation plans must be linked to the relevant branch or department.
+
+Support consolidated reports for the entire organization.
+
+Branch managers must only access authorized branch information unless additional permissions are granted.
+
+---
+
+# 9. USER MANAGEMENT AND ACCESS CONTROL
+
+Implement comprehensive Role-Based Access Control.
+
+Default roles:
+
+1. Super Administrator.
+2. Organization Administrator.
+3. Board / Executive Management.
+4. Chief Risk Officer.
+5. Risk Manager.
+6. Risk Officer.
+7. Branch Manager.
+8. Department Manager.
+9. Internal Auditor.
+10. Compliance Officer.
+11. Control Owner.
+12. Read-Only User.
+
+Allow creating custom roles.
+
+Permissions must be configurable by:
+
+- Module.
+- Page.
+- Action.
+- Branch.
+- Department.
+- Record Ownership.
+
+Available actions:
+
+- View.
+- Create.
+- Edit.
+- Delete.
+- Approve.
+- Reject.
+- Assign.
+- Export.
+- Configure.
+
+Implement data-level restrictions on the backend.
+
+Do not rely on frontend visibility alone.
+
+---
+
+# 10. WORKFLOW AND APPROVAL ENGINE
+
+Create a configurable workflow engine.
+
+Support approval workflows for:
+
+- Risk Assessments.
+- Risk Treatment Plans.
+- Risk Acceptance.
+- Incident Closure.
+- Control Testing.
+- Compliance Exceptions.
+- Audit Finding Closure.
+
+Allow:
+
+- Sequential Approval.
+- Multiple Approvers.
+- Rejection.
+- Return for Modification.
+- Delegation.
+- Escalation.
+- Approval History.
+
+Administrators must be able to configure approval levels and responsibilities without changing source code.
+
+---
+
+# 11. NOTIFICATIONS AND ALERTS
+
+Create a centralized notification center.
+
+Notify authorized users about:
+
+- Critical Risks.
+- New Incidents.
+- Increased Risk Ratings.
+- Overdue Mitigation Actions.
+- KRI Threshold Breaches.
+- Failed Control Tests.
+- Pending Approvals.
+- Compliance Deadlines.
+- Open Audit Findings.
+- Integration Failures.
+
+Support:
+
+- In-App Notifications.
+- Email Notifications.
+- Daily Summaries.
+- Weekly Summaries.
+- Escalation Notifications.
+
+Prepare future Microsoft Outlook integration.
+
+---
+
+# 12. REPORTING AND ANALYTICS
+
+Create a comprehensive reporting engine.
+
+Required reports:
+
+1. Enterprise Risk Register.
+2. Credit Risk Report.
+3. PAR Analysis.
+4. Delinquency Report.
+5. Loan Portfolio Risk Report.
+6. Branch Risk Comparison.
+7. Operational Risk Report.
+8. Financial Risk Report.
+9. Compliance Report.
+10. Human Resources Risk Report.
+11. Incident Report.
+12. KRI Report.
+13. Internal Controls Report.
+14. Audit Findings Report.
+15. Mitigation Progress Report.
+16. Risk Heat Map Report.
+17. Risk Trend Report.
+18. Executive Risk Summary.
+19. Integration Synchronization Report.
+
+Support:
+
+- Excel.
+- PDF.
+- Printing.
+- Advanced Filters.
+- Date Range.
+- Branch.
+- Department.
+- Risk Category.
+- Risk Level.
+- Risk Owner.
+
+Create a Dynamic Report Builder.
+
+Authorized users must be able to select columns, filters, grouping, and sorting.
+
+Reports must use actual database information.
+
+---
+
+# 13. DYNAMIC SYSTEM SETTINGS
+
+Create a comprehensive System Settings module.
+
+General:
+- Organization Name.
+- Logo.
+- Address.
+- Currency.
+- Country.
+- Language.
+- Time Zone.
+- Date Format.
+
+Risk Configuration:
+- Risk Categories.
+- Risk Subcategories.
+- Likelihood Scales.
+- Impact Scales.
+- Risk Matrix.
+- Risk Thresholds.
+- Risk Appetite.
+- Risk Tolerance.
+- Assessment Frequency.
+
+Microfinance Configuration:
+- PAR Definitions.
+- Delinquency Thresholds.
+- Collection Indicators.
+- Credit Concentration Limits.
+- Credit Risk Categories.
+- Branch Risk Parameters.
+
+Workflow:
+- Approval Stages.
+- Approval Roles.
+- Escalation Rules.
+
+Notifications:
+- Email Settings.
+- Alert Rules.
+- Notification Frequency.
+
+Integrations:
+- MeerSon HRIS.
+- MeerSon Accounting.
+- Future External Systems.
+
+AI:
+- AI Provider.
+- API Configuration.
+- Model Selection.
+- Analysis Settings.
+- Data Privacy Settings.
+
+Security:
+- Password Policy.
+- Session Timeout.
+- Login Restrictions.
+- Audit Retention.
+
+All configurable values must be stored in the database.
+
+Never hardcode business rules that administrators should be able to change.
+
+---
+
+# 14. DATABASE ARCHITECTURE
+
+Create a normalized MySQL database.
+
+Suggested tables:
+
+CORE:
+- organizations
+- organization_settings
+- branches
+- departments
+- business_units
+- users
+- roles
+- permissions
+- role_permissions
+- user_roles
+
+RISK:
+- risk_categories
+- risk_subcategories
+- risks
+- risk_assessments
+- risk_assessment_history
+- risk_treatments
+- risk_treatment_actions
+- risk_appetites
+- risk_acceptances
+
+CREDIT:
+- credit_risk_profiles
+- portfolio_snapshots
+- credit_risk_indicators
+- credit_concentration_records
+- delinquency_snapshots
+- collection_performance_snapshots
+
+KRI:
+- kri_definitions
+- kri_thresholds
+- kri_measurements
+- kri_alerts
+
+INCIDENTS:
+- incidents
+- incident_investigations
+- incident_actions
+- incident_attachments
+
+CONTROLS:
+- internal_controls
+- control_tests
+- control_deficiencies
+- control_remediation
+
+COMPLIANCE:
+- compliance_requirements
+- compliance_assessments
+- compliance_violations
+- compliance_actions
+
+AUDIT:
+- audit_plans
+- audits
+- audit_findings
+- audit_recommendations
+- audit_followups
+
+CONTINUITY:
+- business_processes
+- business_impact_assessments
+- continuity_plans
+- disaster_recovery_plans
+- continuity_tests
+
+INTEGRATIONS:
+- integrations
+- integration_mappings
+- integration_sync_logs
+- integration_sync_runs
+- external_data_snapshots
+
+AI:
+- ai_providers
+- ai_analysis_requests
+- ai_analysis_results
+- ai_recommendations
+- ai_feedback
+
+SYSTEM:
+- notifications
+- approval_workflows
+- approval_requests
+- approval_history
+- audit_logs
+- attachments
+- system_settings
+
+Database requirements:
+
+- Foreign Keys.
+- Appropriate Indexes.
+- Unique Constraints.
+- Transactions.
+- Soft Deletes.
+- Historical Records.
+- Organization-Level Data Isolation.
+- Secure Data Storage.
+
+Do not store all business information in generic JSON fields.
+
+Use JSON only where genuinely necessary for flexible configurations or external payloads.
+
+Provide database migrations, seeders, and documentation.
+
+---
+
+# 15. USER INTERFACE AND EXPERIENCE
+
+Create a modern enterprise interface.
+
+Requirements:
+
+- Professional Dashboard.
+- Sidebar Navigation.
+- Responsive Layout.
+- Advanced Tables.
+- Interactive Charts.
+- Search and Filters.
+- Clear Risk Status Indicators.
+- Consistent Icons.
+- Accessible Forms.
+- Professional Report Layout.
+
+Languages:
+
+Arabic and English.
+
+Arabic must fully support RTL.
+
+English must fully support LTR.
+
+Include:
+
+- Language Switcher.
+- Light Mode.
+- Dark Mode.
+- Organization Logo.
+- Customizable Branding.
+
+All interface text must be translated.
+
+---
+
+# 16. DATA IMPORT AND EXPORT
+
+Create a flexible import engine.
+
+Support:
+
+- XLSX.
+- CSV.
+
+Importable data:
+
+- Risk Register.
+- Incidents.
+- Internal Controls.
+- KRI Measurements.
+- Compliance Requirements.
+- Audit Findings.
+- Credit Portfolio Snapshots.
+
+Import workflow:
+
+1. Upload.
+2. Validate.
+3. Preview.
+4. Map Columns.
+5. Detect Duplicates.
+6. Display Errors.
+7. Confirm Import.
+8. Import Valid Records.
+9. Generate Import Report.
+
+Never overwrite existing records without explicit authorization.
+
+---
+
+# 17. SECURITY AND AUDIT TRAIL
+
+Implement enterprise-level security.
+
+Include:
+
+- Secure Password Hashing.
+- CSRF Protection.
+- XSS Protection.
+- SQL Injection Prevention.
+- Input Validation.
+- Rate Limiting.
+- Secure API Authentication.
+- Encrypted Credentials.
+- Secure File Uploads.
+- Role-Based Access Control.
+- Session Management.
+- Audit Logging.
+
+Record important actions:
+
+- Login.
+- Create.
+- Edit.
+- Delete.
+- Approve.
+- Reject.
+- Export.
+- Permission Changes.
+- Settings Changes.
+- Integration Events.
+- AI Analysis Requests.
+
+Audit logs must be protected against unauthorized modification.
+
+---
+
+# 18. AUTOMATION AND BACKGROUND JOBS
+
+Implement Laravel Scheduler and Queue.
+
+Automate:
+
+- Daily KRI Monitoring.
+- Risk Review Reminders.
+- Monthly Risk Reports.
+- Overdue Action Notifications.
+- Compliance Deadline Notifications.
+- Integration Synchronization.
+- AI Risk Analysis Scheduling.
+- Backup Monitoring.
+
+Allow administrators to configure schedules.
+
+---
+
+# 19. MULTI-ORGANIZATION ARCHITECTURE
+
+Although the first implementation is for MeerSon, design the application to support multiple independent microfinance institutions in the future.
+
+Each institution must have:
+
+- Independent Data.
+- Independent Users.
+- Independent Branches.
+- Independent Settings.
+- Independent Risk Methodology.
+- Independent Reports.
+- Independent Integrations.
+- Independent AI Configuration.
+
+Implement strict tenant isolation.
+
+No organization must be able to access another organization's information.
+
+Support configurable organization branding.
+
+Do not hardcode MeerSon-specific business rules into the universal core.
+
+---
+
+# 20. INSTALLATION AND INITIAL CONFIGURATION
+
+Create a secure installation wizard.
+
+During installation:
+
+1. Configure Database.
+2. Create Organization.
+3. Set Organization Name.
+4. Upload Logo.
+5. Select Arabic or English.
+6. Configure Risk Methodology.
+7. Create Head Office.
+8. Create Initial Branches.
+9. Create Departments.
+10. Create Super Administrator.
+11. Activate Modules.
+
+Provide optional demonstration data.
+
+Demo data must be separated from real institutional data.
+
+---
+
+# 21. TESTING AND QUALITY ASSURANCE
+
+Perform comprehensive testing.
+
+Include:
+
+- Unit Testing.
+- Integration Testing.
+- Database Testing.
+- API Testing.
+- Permission Testing.
+- Risk Calculation Testing.
+- Workflow Testing.
+- Excel Import Testing.
+- Report Accuracy Testing.
+- AI Validation Testing.
+- Multi-Tenant Isolation Testing.
+- Security Testing.
+- Performance Testing.
+
+Specifically verify:
+
+1. All CRUD operations work.
+2. All risk calculations are correct.
+3. PAR calculations follow configured definitions.
+4. Dashboard values match database records.
+5. Reports display accurate information.
+6. Branch restrictions are enforced.
+7. Approval workflows operate correctly.
+8. Integration failures do not corrupt data.
+9. Duplicate synchronization is prevented.
+10. AI does not invent figures.
+11. Historical assessments remain available.
+12. Arabic RTL works correctly.
+
+Do not mark a module complete merely because its interface exists.
+
+---
+
+# 22. DEVELOPMENT PHASES
+
+Develop the system in the following order.
+
+PHASE 1 — FOUNDATION:
+- Architecture.
+- Database.
+- Authentication.
+- Organization Management.
+- Branches.
+- Departments.
+- Roles and Permissions.
+- General Settings.
+
+PHASE 2 — CORE RISK MANAGEMENT:
+- Risk Register.
+- Risk Assessment.
+- Risk Matrix.
+- Heat Map.
+- Risk Treatment.
+- Approval Workflows.
+
+PHASE 3 — MICROFINANCE RISK:
+- Credit Risk.
+- Portfolio Monitoring.
+- PAR Analysis.
+- Delinquency.
+- Concentration Risk.
+- Operational Risk.
+- Financial Risk.
+
+PHASE 4 — GOVERNANCE:
+- KRI.
+- Incident Management.
+- Internal Controls.
+- Compliance.
+- Internal Audit.
+- Business Continuity.
+
+PHASE 5 — AI INTELLIGENCE:
+- AI Risk Assistant.
+- Risk Recommendations.
+- Anomaly Detection.
+- Trend Analysis.
+- Credit Risk Intelligence.
+- Executive AI Reports.
+
+PHASE 6 — INTEGRATION FRAMEWORK:
+- Integration Engine.
+- MeerSon HRIS Adapter.
+- MeerSon Accounting Adapter.
+- API Configuration.
+- Data Mapping.
+- Synchronization Logs.
+- Mock Integration Testing.
+
+PHASE 7 — REPORTING AND AUTOMATION:
+- Dynamic Report Builder.
+- Excel.
+- PDF.
+- Notifications.
+- Scheduled Jobs.
+
+PHASE 8 — FINAL TESTING:
+- Security.
+- Performance.
+- Data Integrity.
+- User Acceptance Testing.
+- Production Deployment.
+
+At the end of each phase:
+
+- Test all implemented functions.
+- Fix identified errors.
+- Verify database integrity.
+- Document completed functionality.
+- Preserve compatibility with previous phases.
+
+Do not create nonfunctional placeholders.
+
+---
+
+# 23. FINAL DELIVERABLES
+
+Provide:
+
+1. Complete PHP Source Code.
+2. Complete MySQL Database.
+3. Database Migrations.
+4. Database Seeders.
+5. Complete Frontend.
+6. Complete Backend.
+7. Authentication.
+8. User Permissions.
+9. All Requested Modules.
+10. AI Integration.
+11. REST API.
+12. MeerSon HRIS Integration Adapter.
+13. MeerSon Accounting Integration Adapter.
+14. Mock Integration Services.
+15. Excel Import/Export.
+16. PDF Reports.
+17. Arabic and English Interfaces.
+18. Automated Tests.
+19. Installation Guide.
+20. Deployment Guide.
+21. API Documentation.
+22. Database Documentation.
+23. Backup and Recovery Guide.
+24. Production Readiness Report.
+
+---
+
+# 24. PRODUCTION READINESS REPORT
+
+Before declaring the project complete, generate a detailed report.
+
+Use this format:
+
+| Module | Required Functions | Implemented | Tested | Status | Remaining Issues |
+|---|---|---|---|---|---|
+
+Statuses:
+
+- Completed.
+- Partially Completed.
+- Not Implemented.
+- Failed Testing.
+
+Include separate sections for:
+
+- Database Integrity.
+- Security.
+- Permissions.
+- Risk Calculations.
+- AI Functionality.
+- Reporting.
+- HRIS Integration Readiness.
+- Accounting Integration Readiness.
+- Performance.
+- Deployment.
+
+Clearly distinguish between:
+
+1. Fully implemented and tested features.
+2. Implemented but not tested features.
+3. Partially implemented features.
+4. Future integration features awaiting external APIs.
+
+Never claim that MeerSon HRIS or MeerSon Accounting is connected until a real API connection has been established and successfully tested.
+
+---
+
+# 25. FINAL DEVELOPMENT INSTRUCTIONS
+
+Start by examining the existing development environment.
+
+If this is a new project, create the complete application structure.
+
+If an existing project is provided, inspect it before modifying anything.
+
+Follow these mandatory instructions:
+
+1. Use PHP and MySQL.
+2. Use a modular architecture.
+3. Prioritize Microfinance Institution requirements.
+4. Build real working functionality.
+5. Do not create static or fake dashboards.
+6. Do not hardcode business rules.
+7. Make risk methodologies configurable.
+8. Keep the database independent.
+9. Prepare dynamic integration with MeerSon HRIS.
+10. Prepare dynamic integration with MeerSon Accounting.
+11. Use secure REST APIs.
+12. Maintain historical records.
+13. Implement complete audit trails.
+14. Apply strict role-based permissions.
+15. Protect confidential financial and employee information.
+16. Ensure Arabic and English compatibility.
+17. Test every module.
+18. Document all integrations.
+19. Do not remove requested functionality to simplify development.
+20. Do not declare production readiness without actual testing.
+
+Build the application phase by phase until all required functionality is operational.
+
+The final objective is to deliver a professional, production-ready Microfinance Risk Management System that serves MeerSon initially and can later be deployed for other Microfinance Institutions through configurable organization settings and independent tenant data.
+
+**The system must be designed as an independent application with future dynamic integration into MeerSon HRIS and MeerSon Accounting, forming part of an integrated enterprise management ecosystem.**

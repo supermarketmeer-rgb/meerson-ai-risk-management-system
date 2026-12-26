@@ -1,0 +1,6 @@
+{
+  "name": "MeerSon AI Risk Management System",
+  "description": "Enterprise Microfinance Risk Management System with Dynamic Excel/CSV Import, Data Source Management, Reconciliation, Deterministic Risk & Analytics Engines, and optional AI Intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
