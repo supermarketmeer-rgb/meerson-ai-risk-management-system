@@ -9,7 +9,7 @@ import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { createServer as createViteServer } from 'vite';
 import { db } from './server/store.ts';
-import { authenticateMysqlUser, deleteMysqlUser, getMysqlStatus } from './server/mysqlStore.ts';
+import { authenticateMysqlUser, clearMysqlDemoTables, deleteMysqlUser, getMysqlStatus } from './server/mysqlStore.ts';
 import {
   discoverDbSchema,
   encryptSecret,
@@ -337,6 +337,51 @@ app.delete('/api/users/:id', async (req, res) => {
   });
 
   res.json({ success: true, deletedId: target.id });
+});
+
+// 0c. Reset all demo/sample operational data while preserving users, roles, settings, and DB/API connections
+app.post('/api/system/reset-demo-data', async (req, res) => {
+  const actor = resolveRequestActor(req);
+  const s = db.getState();
+
+  s.risks = [];
+  s.incidents = [];
+  s.actions = [];
+  s.controls = [];
+  s.compliance = [];
+  s.auditFindings = [];
+  s.continuityPlans = [];
+  s.importBatches = [];
+  s.employees = [];
+  s.accounting = [];
+  s.loans = [];
+  s.aiHistory = [];
+  s.aiConversations = [];
+  s.notifications = [];
+  s.auditLogs = [];
+
+  for (const k of s.kris) {
+    k.currentValue = 0;
+    k.history = [];
+    k.status = 'Green';
+  }
+
+  for (const ds of s.dataSources) {
+    ds.recordCount = 0;
+    ds.lastImportDate = null;
+    ds.syncLogs = [];
+  }
+
+  await clearMysqlDemoTables();
+  db.addAuditLog({
+    actor: actor?.user.name || 'System Admin',
+    role: actor?.role.name || 'Super Administrator',
+    action: 'RESET_DEMO_DATA',
+    module: 'System Administration',
+    details: 'Cleared all default demo/sample data; system is ready for live production data.',
+  });
+
+  res.json({ success: true, message: 'All default demo data cleared. Ready for live data.' });
 });
 
 // 1. Bootstrap & Full Workspace State (100% independent of AI)
@@ -1366,6 +1411,7 @@ app.post('/api/integrations/db/configure/:sourceId', (req, res) => {
     database?: string;
     username?: string;
     password?: string;
+    clearPassword?: boolean;
     authMethod?: 'sql' | 'windows';
     encrypt?: boolean;
     trustServerCertificate?: boolean;
@@ -1396,10 +1442,11 @@ app.post('/api/integrations/db/configure/:sourceId', (req, res) => {
     port: body.port ? Number(body.port) : prev.port,
     database: body.database !== undefined ? body.database.trim() : prev.database,
     username: body.username !== undefined ? body.username.trim() : prev.username,
-    encryptedPassword:
-      body.password !== undefined && body.password !== ''
-        ? encryptSecret(body.password)
-        : prev.encryptedPassword,
+    encryptedPassword: body.clearPassword
+      ? undefined
+      : body.password !== undefined && body.password !== ''
+      ? encryptSecret(body.password)
+      : prev.encryptedPassword,
     authMethod: body.authMethod || prev.authMethod,
     encrypt: body.encrypt !== undefined ? body.encrypt : prev.encrypt,
     trustServerCertificate:

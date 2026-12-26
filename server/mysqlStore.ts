@@ -84,6 +84,14 @@ export async function deleteMysqlUser(userId: string): Promise<void> {
   await pool.query(`DELETE FROM users WHERE id = ? AND is_developer_super_admin = 0`, [userId]);
 }
 
+export async function clearMysqlDemoTables(): Promise<void> {
+  if (!pool || !status.connected) return;
+  const tables = ['risks', 'incidents', 'import_batches', 'loans', 'accounting_records', 'employees', 'audit_logs'];
+  for (const tbl of tables) {
+    await pool.query(`TRUNCATE TABLE \`${tbl}\``);
+  }
+}
+
 async function createSchemaTables(p: mysql.Pool): Promise<void> {
   await p.query(`
     CREATE TABLE IF NOT EXISTS app_state_snapshot (

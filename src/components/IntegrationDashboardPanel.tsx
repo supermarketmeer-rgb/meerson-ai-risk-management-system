@@ -141,6 +141,16 @@ export const IntegrationDashboardPanel: React.FC<Props> = ({ data, language, onR
     setBusy(true);
     setFeedback(null);
     try {
+      await api.configureDirectDb(activeDs.id, {
+        engine,
+        host,
+        port: Number(port) || (engine === 'mssql' ? 1433 : 3306),
+        database,
+        username,
+        password: password || undefined,
+        encrypt,
+        trustServerCertificate: trustCert,
+      });
       const res = await api.discoverDirectDbSchema(activeDs.id);
       setTables(res.tables);
       if (res.tables.length > 0 && !selectedTable) {
@@ -417,13 +427,30 @@ export const IntegrationDashboardPanel: React.FC<Props> = ({ data, language, onR
               <label className="block text-slate-500 mb-1">
                 {t('كلمة المرور (تُحفظ مشفرة)', 'Password (Encrypted Server-Side)')}
               </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={activeDs.dbConfig?.hasPassword ? '•••••••• (Saved encrypted)' : 'Leave blank if empty'}
-                className="w-full h-9 px-3 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
-              />
+              <div className="flex gap-1.5">
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={activeDs.dbConfig?.hasPassword ? '•••••••• (Saved encrypted)' : 'Leave blank if empty'}
+                  className="flex-1 h-9 px-3 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                />
+                {activeDs.dbConfig?.hasPassword && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setPassword('');
+                      await api.configureDirectDb(activeDs.id, { clearPassword: true });
+                      onRefresh();
+                      setFeedback({ ok: true, text: t('تم مسح كلمة المرور المحفوظة.', 'Cleared saved password.') });
+                    }}
+                    className="h-9 px-2.5 rounded border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 text-[11px] whitespace-nowrap hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                  >
+                    {t('مسح', 'Clear')}
+                  </button>
+                )}
+              </div>
             </div>
             {engine === 'mssql' && (
               <div className="flex items-center gap-4 h-9">

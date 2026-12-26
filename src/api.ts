@@ -346,6 +346,7 @@ export const api = {
       database?: string;
       username?: string;
       password?: string;
+      clearPassword?: boolean;
       encrypt?: boolean;
       trustServerCertificate?: boolean;
       timeoutMs?: number;

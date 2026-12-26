@@ -1547,8 +1547,25 @@ class PersistentStore {
       this.state = loadedFromMysql;
     }
     this.ensureDeveloperSuperAdmin();
+    this.ensureDataSourceDefaults();
     this.persist(this.state);
     scheduleMysqlSync(this.state);
+  }
+
+  ensureDataSourceDefaults() {
+    for (const ds of this.state.dataSources) {
+      if (!ds.dbConfig) {
+        if (ds.categoryKey === 'hris') {
+          ds.dbConfig = { engine: 'mysql', host: '127.0.0.1', port: 3306, database: 'vitasiraq_hris_db', username: 'root', timeoutMs: 6000 };
+        } else if (ds.categoryKey === 'accounting') {
+          ds.dbConfig = { engine: 'mysql', host: '127.0.0.1', port: 3306, database: 'meerson_accounting', username: 'root', timeoutMs: 6000 };
+        } else {
+          ds.dbConfig = { engine: 'mssql', host: '127.0.0.1', port: 1433, database: 'LoanPortfolioDB', username: 'risk_readonly', authMethod: 'sql', encrypt: false, trustServerCertificate: true, timeoutMs: 8000 };
+        }
+      } else if (ds.categoryKey === 'hris' && ds.dbConfig.database === 'vitas_hris') {
+        ds.dbConfig.database = 'vitasiraq_hris_db';
+      }
+    }
   }
 
   ensureDeveloperSuperAdmin() {
